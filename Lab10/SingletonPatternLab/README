@@ -6,9 +6,9 @@ Instructor: Engr. Rizwan Shah
 
 Overview
 This repository contains the complete implementation for Lab 10 on Creational Design Patterns: 
-The Singleton Pattern, focusing on controlled object instantiation, preventing duplicate resource allocation, 
-maintaining consistent shared state across modules, exposing multithreaded race conditions, 
-and enforcing thread safety using `volatile` and Double-Checked Locking.
+The Singleton Pattern, focusing on controlled object instantiation, preventing duplicate resource 
+allocation, maintaining consistent shared state across modules, exposing multithreaded 
+race conditions, and enforcing thread safety using `volatile` and Double-Checked Locking.
 
 Project Directory Structure
 
