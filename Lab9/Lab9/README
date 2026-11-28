@@ -49,6 +49,7 @@ Objective: Design a defensive, immutable domain model that prevents invalid obje
 Implementation Details:
 Created an immutable final domain class BankTransfer encapsulating fromAccount, toAccount, and amount (BigDecimal).
 Enforced strict constructor guard clauses using Objects.requireNonNull and positive-value validation (amount > 0), throwing an immediate IllegalArgumentException upon invalid data to stop corruption propagation.
+
 Task 3: Structured Tracing (SLF4J MDC Simulation)
 Objective: Implement operational diagnosability in production logs using transaction trace tracking.
 
@@ -67,8 +68,8 @@ How to Build and Run
 Prerequisites
 Java Development Kit (JDK): JDK 17 or higher
 
-Build Tool: Apache Maven
-IDE: Apache NetBeans (or any Maven-compatible IDE)
+Build Tool: Java Maven Application
+IDE: NetBeans with (Maven-compatible IDE)
 
 Running Tasks 1 – 3 (Console Applications)
 Clone the repository:
