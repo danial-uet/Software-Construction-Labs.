@@ -1,0 +1,64 @@
+# Lab 09: Creational Design Patterns — The Singleton Pattern
+
+**Course:** Software Construction (5th Semester Software Engineering)  
+**Institution:** University of Engineering and Technology (UET) Peshawar, Abbottabad Campus  
+**Term:** Fall 2026  
+**Instructor / Lab Engineer:** Engr. Rizwan Shah[cite: 29, 32]
+
+---
+
+## Overview
+
+This repository contains the Java implementations for **Lab 09: Creational Design Patterns — The Singleton Pattern**[cite: 29, 32]. It covers controlled single-instance creation, shared state consistency across modules, multithreaded race conditions, and safe refactoring using `volatile` and Double-Checked Locking[cite: 29, 32, 33].
+
+---
+
+## Project Structure (`SingletonPatternLab`)
+
+* `software.creational.singleton`
+  * `UniversityConfigManager.java` — Centralized configuration manager implementing the lazy Singleton pattern and verifying reference equality (`==`) and `System.identityHashCode()` across modules[cite: 29, 30, 31]
+* `Task1`
+  * `DatabaseConnectionManager.java` — Lazy Singleton managing a single database connection with a constructor execution counter and `executeQuery(String moduleName, String sql)`[cite: 32]
+  * `Main.java` — Simulates `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` sharing one connection instance[cite: 32]
+* `Task2`
+  * `PrintSpooler.java` — Singleton encapsulating a `Queue<String>` (`LinkedList<String>`) with `addPrintJob(String labName, String documentName)`, `processNextJob()`, and `getPendingJobCount()`[cite: 33]
+  * `SoftwareLab1.java` — Client class obtaining `PrintSpooler` and submitting print jobs[cite: 33]
+  * `NetworkingLab2.java` — Client class obtaining `PrintSpooler` and submitting print jobs[cite: 33]
+  * `Main.java` — Submits jobs from both labs and processes them sequentially in FIFO order[cite: 33]
+* `Task3`
+  * `AuditLogger.java` — Naive lazy Singleton with `Thread.sleep(50)` before instantiation to expose multithreaded race conditions[cite: 33]
+  * `RefactoredAuditLogger.java` — Thread-safe Singleton refactored using `volatile` and Double-Checked Locking (`synchronized`)[cite: 29, 33]
+  * `Main.java` — Spawns 5 concurrent threads for both implementations and prints `System.identityHashCode()` to compare behavior[cite: 33]
+
+---
+
+## Task Descriptions
+
+### Lab Task 1: Centralized Database Connection Manager (Lazy Singleton)
+Prevents redundant database connection creation across independent university modules (`StudentPortal`, `FeeBillingService`, and `AttendanceTracker`)[cite: 32]. It tracks constructor invocations, executes sample queries per module, and verifies via `==` and `System.identityHashCode()` that only one instance is created[cite: 32].
+
+### Lab Task 2: Campus Print Spooler Queue (Shared State Consistency)
+Maintains a single synchronized FIFO print job queue (`Queue<String>`) shared between `SoftwareLab1` and `NetworkingLab2`[cite: 33]. Two jobs are submitted from `SoftwareLab1` and one from `NetworkingLab2`, then processed in order without losing or overwriting jobs[cite: 33].
+
+### Lab Task 3: Exposing & Fixing Race Conditions in Naive Singletons (Thread Safety)
+Demonstrates how an unsynchronized lazy Singleton (`AuditLogger`) with `Thread.sleep(50)` fails under 5 concurrent threads by producing distinct instance hash codes, then fixes the issue in `RefactoredAuditLogger` using `volatile` and Double-Checked Locking so all 5 threads share the same instance[cite: 29, 33].
+
+---
+
+## How to Run the Code
+
+### Using Apache NetBeans (Java with Maven)
+1. Open **Apache NetBeans** and open the `SingletonPatternLab` project[cite: 29].
+2. Navigate to **Source Packages** and locate the target package (`software.creational.singleton`, `Task1`, `Task2`, or `Task3`)[cite: 29, 32, 33].
+3. Right-click the class containing `main` (`UniversityConfigManager.java` in `software.creational.singleton`, or `Main.java` in `Task1`, `Task2`, and `Task3`) and select **Run File**[cite: 30, 32, 33].
+
+### Using Command Line (`javac` / `java`)
+From the source root directory (e.g., `src/main/java`):
+
+```bash
+javac software/creational/singleton/*.java Task1/*.java Task2/*.java Task3/*.java
+java software.creational.singleton.UniversityConfigManager
+java Task1.Main
+java Task2.Main
+java Task3.Main
+```[cite: 29, 30, 32, 33]
