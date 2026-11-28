@@ -1,64 +1,87 @@
-# Lab 09: Creational Design Patterns — The Singleton Pattern
+Software Construction & Development – Lab 10
 
-**Course:** Software Construction (5th Semester Software Engineering)  
-**Institution:** University of Engineering and Technology (UET) Peshawar, Abbottabad Campus  
-**Term:** Fall 2026  
-**Instructor / Lab Engineer:** Engr. Rizwan Shah[cite: 29, 32]
+Course: Software Construction & Development (SE-206L, 5th Semester Software Engineering)  
+Institution: University of Engineering and Technology, Abbottabad Campus  
+Instructor: Engr. Rizwan Shah  
 
----
+Overview
+This repository contains the complete implementation for Lab 10 on Creational Design Patterns: The Singleton Pattern, focusing on controlled object instantiation, preventing duplicate resource allocation, maintaining consistent shared state across modules, exposing multithreaded race conditions, and enforcing thread safety using `volatile` and Double-Checked Locking[cite: 35, 36, 40].
 
-## Overview
+Project Directory Structure
 
-This repository contains the Java implementations for **Lab 09: Creational Design Patterns — The Singleton Pattern**[cite: 29, 32]. It covers controlled single-instance creation, shared state consistency across modules, multithreaded race conditions, and safe refactoring using `volatile` and Double-Checked Locking[cite: 29, 32, 33].
+SingletonPatternLab/
+├── src/
+│   └── main/
+│       └── java/
+│           ├── software/
+│           │   └── creational/
+│           │       └── singleton/
+│           │           └── UniversityConfigManager.java
+│           ├── Task1/
+│           │   ├── DatabaseConnectionManager.java
+│           │   └── Main.java
+│           ├── Task2/
+│           │   ├── PrintSpooler.java
+│           │   ├── SoftwareLab1.java
+│           │   ├── NetworkingLab2.java
+│           │   └── Main.java
+│           └── Task3/
+│               ├── AuditLogger.java
+│               ├── RefactoredAuditLogger.java
+│               └── Main.java
+├── pom.xml
+└── README.md
 
----
+Detailed Task Implementations
 
-## Project Structure (`SingletonPatternLab`)
+Manual Task: Centralized Configuration Manager
+Objective: Restrict class instantiation to a single shared configuration instance so multiple modules observe consistent state[cite: 36, 37].
 
-* `software.creational.singleton`
-  * `UniversityConfigManager.java` — Centralized configuration manager implementing the lazy Singleton pattern and verifying reference equality (`==`) and `System.identityHashCode()` across modules[cite: 29, 30, 31]
-* `Task1`
-  * `DatabaseConnectionManager.java` — Lazy Singleton managing a single database connection with a constructor execution counter and `executeQuery(String moduleName, String sql)`[cite: 32]
-  * `Main.java` — Simulates `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` sharing one connection instance[cite: 32]
-* `Task2`
-  * `PrintSpooler.java` — Singleton encapsulating a `Queue<String>` (`LinkedList<String>`) with `addPrintJob(String labName, String documentName)`, `processNextJob()`, and `getPendingJobCount()`[cite: 33]
-  * `SoftwareLab1.java` — Client class obtaining `PrintSpooler` and submitting print jobs[cite: 33]
-  * `NetworkingLab2.java` — Client class obtaining `PrintSpooler` and submitting print jobs[cite: 33]
-  * `Main.java` — Submits jobs from both labs and processes them sequentially in FIFO order[cite: 33]
-* `Task3`
-  * `AuditLogger.java` — Naive lazy Singleton with `Thread.sleep(50)` before instantiation to expose multithreaded race conditions[cite: 33]
-  * `RefactoredAuditLogger.java` — Thread-safe Singleton refactored using `volatile` and Double-Checked Locking (`synchronized`)[cite: 29, 33]
-  * `Main.java` — Spawns 5 concurrent threads for both implementations and prints `System.identityHashCode()` to compare behavior[cite: 33]
+Implementation Details:**
+* Created `UniversityConfigManager` inside `software.creational.singleton` with a private constructor and a lazy `getInstance()` accessor[cite: 30, 37].
+* Verified shared state updates and object identity across modules using `==` and `System.identityHashCode()`[cite: 31, 37].
 
----
+Task 1: Centralized Database Connection Manager (Lazy Singleton)
+Objective: Prevent resource exhaustion caused by multiple software modules opening redundant database connections[cite: 37].
 
-## Task Descriptions
+Implementation Details:
+* Created `DatabaseConnectionManager` with a private constructor, a static counter tracking constructor executions, `getInstance()`, and `executeQuery(String moduleName, String sql)`[cite: 37].
+* Simulated `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` in `Main.java` sharing one instance, printing identity hash codes, running sample queries, and proving single-instance creation via `==`[cite: 38].
 
-### Lab Task 1: Centralized Database Connection Manager (Lazy Singleton)
-Prevents redundant database connection creation across independent university modules (`StudentPortal`, `FeeBillingService`, and `AttendanceTracker`)[cite: 32]. It tracks constructor invocations, executes sample queries per module, and verifies via `==` and `System.identityHashCode()` that only one instance is created[cite: 32].
+### Task 2: Campus Print Spooler Queue (Shared State Consistency)
+**Objective:** Maintain a single synchronized job queue across multiple computer laboratories[cite: 39].
 
-### Lab Task 2: Campus Print Spooler Queue (Shared State Consistency)
-Maintains a single synchronized FIFO print job queue (`Queue<String>`) shared between `SoftwareLab1` and `NetworkingLab2`[cite: 33]. Two jobs are submitted from `SoftwareLab1` and one from `NetworkingLab2`, then processed in order without losing or overwriting jobs[cite: 33].
+**Implementation Details:**
+* Created `PrintSpooler` encapsulating a `Queue<String>` (`LinkedList<String>`) of pending print jobs with `addPrintJob(String labName, String documentName)`, `processNextJob()`, and `getPendingJobCount()`[cite: 33, 39].
+* Implemented client classes `SoftwareLab1` and `NetworkingLab2`, submitting two jobs from `SoftwareLab1` and one from `NetworkingLab2` in `Main.java` and processing all jobs sequentially in FIFO order[cite: 33, 39].
 
-### Lab Task 3: Exposing & Fixing Race Conditions in Naive Singletons (Thread Safety)
-Demonstrates how an unsynchronized lazy Singleton (`AuditLogger`) with `Thread.sleep(50)` fails under 5 concurrent threads by producing distinct instance hash codes, then fixes the issue in `RefactoredAuditLogger` using `volatile` and Double-Checked Locking so all 5 threads share the same instance[cite: 29, 33].
+Task 3: Exposing & Fixing Race Conditions in Naive Singletons (Thread Safety)
+**Objective:** Demonstrate why a basic Lazy Singleton fails under multithreading and refactor it using Double-Checked Locking[cite: 40].
 
----
+Implementation Details:
+* Created `AuditLogger` without synchronization and added `Thread.sleep(50)` before `new AuditLogger()` inside `getInstance()` to expose race conditions across five concurrent threads[cite: 40].
+* Created `RefactoredAuditLogger` using `volatile` and Double-Checked Locking (`synchronized`) so all five concurrent threads receive the exact same instance hash code[cite: 40].
 
-## How to Run the Code
 
-### Using Apache NetBeans (Java with Maven)
-1. Open **Apache NetBeans** and open the `SingletonPatternLab` project[cite: 29].
-2. Navigate to **Source Packages** and locate the target package (`software.creational.singleton`, `Task1`, `Task2`, or `Task3`)[cite: 29, 32, 33].
-3. Right-click the class containing `main` (`UniversityConfigManager.java` in `software.creational.singleton`, or `Main.java` in `Task1`, `Task2`, and `Task3`) and select **Run File**[cite: 30, 32, 33].
 
-### Using Command Line (`javac` / `java`)
-From the source root directory (e.g., `src/main/java`):
 
-```bash
-javac software/creational/singleton/*.java Task1/*.java Task2/*.java Task3/*.java
-java software.creational.singleton.UniversityConfigManager
-java Task1.Main
-java Task2.Main
-java Task3.Main
-```[cite: 29, 30, 32, 33]
+
+Build Tool: Java Maven Application
+IDE: NetBeans with (Maven-compatible IDE)
+
+Running Tasks 1 – 3 (Console Applications)
+Clone the repository:
+
+Bash
+git clone <your-repository-url>
+Open the Lab9 project in NetBeans.
+Expand Source Packages and locate Task1, Task2, or Task3.
+Right-click Main.java inside the target task package and select Run File (Shift + F6).
+Note: Running Task2.Main intentionally triggers an IllegalArgumentException stack trace as part of the fail-fast demonstration.
+
+Running Task 4 (JUnit 5 Tests)
+Navigate to Test Packages -> Task4 -> OrderServiceTest.java in NetBeans.
+Right-click OrderServiceTest.java and select Test File (Ctrl + F6), or execute the Maven command line:
+
+Bash
+mvn test
