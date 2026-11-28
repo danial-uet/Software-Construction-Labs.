@@ -62,10 +62,6 @@ Implementation Details:
 * Created `AuditLogger` without synchronization and added `Thread.sleep(50)` before `new AuditLogger()` inside `getInstance()` to expose race conditions across five concurrent threads[cite: 40].
 * Created `RefactoredAuditLogger` using `volatile` and Double-Checked Locking (`synchronized`) so all five concurrent threads receive the exact same instance hash code[cite: 40].
 
-
-
-
-
 Build Tool: Java Maven Application
 IDE: NetBeans with (Maven-compatible IDE)
 
