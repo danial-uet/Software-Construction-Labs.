@@ -35,32 +35,32 @@ SingletonPatternLab/
 Detailed Task Implementations
 
 Manual Task: Centralized Configuration Manager
-Objective: Restrict class instantiation to a single shared configuration instance so multiple modules observe consistent state[cite: 36, 37].
+Objective: Restrict class instantiation to a single shared configuration instance so multiple modules observe consistent state.
 
 Implementation Details:**
 * Created `UniversityConfigManager` inside `software.creational.singleton` with a private constructor and a lazy `getInstance()` accessor[cite: 30, 37].
-* Verified shared state updates and object identity across modules using `==` and `System.identityHashCode()`[cite: 31, 37].
+* Verified shared state updates and object identity across modules using `==` and `System.identityHashCode()`.
 
 Task 1: Centralized Database Connection Manager (Lazy Singleton)
-Objective: Prevent resource exhaustion caused by multiple software modules opening redundant database connections[cite: 37].
+Objective: Prevent resource exhaustion caused by multiple software modules opening redundant database connections.
 
 Implementation Details:
 * Created `DatabaseConnectionManager` with a private constructor, a static counter tracking constructor executions, `getInstance()`, and `executeQuery(String moduleName, String sql)`[cite: 37].
 * Simulated `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` in `Main.java` sharing one instance, printing identity hash codes, running sample queries, and proving single-instance creation via `==`[cite: 38].
 
 ### Task 2: Campus Print Spooler Queue (Shared State Consistency)
-**Objective:** Maintain a single synchronized job queue across multiple computer laboratories[cite: 39].
+**Objective:** Maintain a single synchronized job queue across multiple computer laboratories.
 
 **Implementation Details:**
-* Created `PrintSpooler` encapsulating a `Queue<String>` (`LinkedList<String>`) of pending print jobs with `addPrintJob(String labName, String documentName)`, `processNextJob()`, and `getPendingJobCount()`[cite: 33, 39].
-* Implemented client classes `SoftwareLab1` and `NetworkingLab2`, submitting two jobs from `SoftwareLab1` and one from `NetworkingLab2` in `Main.java` and processing all jobs sequentially in FIFO order[cite: 33, 39].
+* Created `PrintSpooler` encapsulating a `Queue<String>` (`LinkedList<String>`) of pending print jobs with `addPrintJob(String labName, String documentName)`, `processNextJob()`, and `getPendingJobCount()`.
+* Implemented client classes `SoftwareLab1` and `NetworkingLab2`, submitting two jobs from `SoftwareLab1` and one from `NetworkingLab2` in `Main.java` and processing all jobs sequentially in FIFO order.
 
 Task 3: Exposing & Fixing Race Conditions in Naive Singletons (Thread Safety)
-**Objective:** Demonstrate why a basic Lazy Singleton fails under multithreading and refactor it using Double-Checked Locking[cite: 40].
+**Objective:** Demonstrate why a basic Lazy Singleton fails under multithreading and refactor it using Double-Checked Locking.
 
 Implementation Details:
-* Created `AuditLogger` without synchronization and added `Thread.sleep(50)` before `new AuditLogger()` inside `getInstance()` to expose race conditions across five concurrent threads[cite: 40].
-* Created `RefactoredAuditLogger` using `volatile` and Double-Checked Locking (`synchronized`) so all five concurrent threads receive the exact same instance hash code[cite: 40].
+* Created `AuditLogger` without synchronization and added `Thread.sleep(50)` before `new AuditLogger()` inside `getInstance()` to expose race conditions across five concurrent threads.
+* Created `RefactoredAuditLogger` using `volatile` and Double-Checked Locking (`synchronized`) so all five concurrent threads receive the exact same instance hash code.
 
 Build Tool: Java Maven Application
 IDE: NetBeans with (Maven-compatible IDE)
