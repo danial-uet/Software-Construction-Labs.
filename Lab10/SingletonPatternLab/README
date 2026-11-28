@@ -4,13 +4,13 @@ Course: Software Construction & Development (SE-206L, 5th Semester Software Engi
 Institution: University of Engineering and Technology, Abbottabad Campus  
 Instructor: Engr. Rizwan Shah  
 
-Overview
+Overview:
 This repository contains the complete implementation for Lab 10 on Creational Design Patterns: 
 The Singleton Pattern, focusing on controlled object instantiation, preventing duplicate resource 
 allocation, maintaining consistent shared state across modules, exposing multithreaded 
 race conditions, and enforcing thread safety using `volatile` and Double-Checked Locking.
 
-Project Directory Structure
+Project Directory Structure:
 
 SingletonPatternLab/
 ├── src/
@@ -35,12 +35,12 @@ SingletonPatternLab/
 ├── pom.xml
 └── README.md
 
-Detailed Task Implementations
+Detailed Task Implementations:
 
 Manual Task: Centralized Configuration Manager
 Objective: Restrict class instantiation to a single shared configuration instance so multiple modules observe consistent state.
 
-Implementation Details:**
+Implementation Details:
 * Created `UniversityConfigManager` inside `software.creational.singleton` with a private constructor and a lazy `getInstance()` accessor.
 * Verified shared state updates and object identity across modules using `==` and `System.identityHashCode()`.
 
@@ -51,15 +51,15 @@ Implementation Details:
 * Created `DatabaseConnectionManager` with a private constructor, a static counter tracking constructor executions, `getInstance()`, and `executeQuery(String moduleName, String sql)`.
 * Simulated `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` in `Main.java` sharing one instance, printing identity hash codes, running sample queries, and proving single-instance creation via `==`.
 
-### Task 2: Campus Print Spooler Queue (Shared State Consistency)
-**Objective:** Maintain a single synchronized job queue across multiple computer laboratories.
+Task 2: Campus Print Spooler Queue (Shared State Consistency)
+Objective: Maintain a single synchronized job queue across multiple computer laboratories.
 
-**Implementation Details:**
+Implementation Details:
 * Created `PrintSpooler` encapsulating a `Queue<String>` (`LinkedList<String>`) of pending print jobs with `addPrintJob(String labName, String documentName)`, `processNextJob()`, and `getPendingJobCount()`.
 * Implemented client classes `SoftwareLab1` and `NetworkingLab2`, submitting two jobs from `SoftwareLab1` and one from `NetworkingLab2` in `Main.java` and processing all jobs sequentially in FIFO order.
 
 Task 3: Exposing & Fixing Race Conditions in Naive Singletons (Thread Safety)
-**Objective:** Demonstrate why a basic Lazy Singleton fails under multithreading and refactor it using Double-Checked Locking.
+Objective: Demonstrate why a basic Lazy Singleton fails under multithreading and refactor it using Double-Checked Locking.
 
 Implementation Details:
 * Created `AuditLogger` without synchronization and added `Thread.sleep(50)` before `new AuditLogger()` inside `getInstance()` to expose race conditions across five concurrent threads.
