@@ -41,15 +41,15 @@ Manual Task: Centralized Configuration Manager
 Objective: Restrict class instantiation to a single shared configuration instance so multiple modules observe consistent state.
 
 Implementation Details:**
-* Created `UniversityConfigManager` inside `software.creational.singleton` with a private constructor and a lazy `getInstance()` accessor[cite: 30, 37].
+* Created `UniversityConfigManager` inside `software.creational.singleton` with a private constructor and a lazy `getInstance()` accessor.
 * Verified shared state updates and object identity across modules using `==` and `System.identityHashCode()`.
 
 Task 1: Centralized Database Connection Manager (Lazy Singleton)
 Objective: Prevent resource exhaustion caused by multiple software modules opening redundant database connections.
 
 Implementation Details:
-* Created `DatabaseConnectionManager` with a private constructor, a static counter tracking constructor executions, `getInstance()`, and `executeQuery(String moduleName, String sql)`[cite: 37].
-* Simulated `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` in `Main.java` sharing one instance, printing identity hash codes, running sample queries, and proving single-instance creation via `==`[cite: 38].
+* Created `DatabaseConnectionManager` with a private constructor, a static counter tracking constructor executions, `getInstance()`, and `executeQuery(String moduleName, String sql)`.
+* Simulated `StudentPortal`, `FeeBillingService`, and `AttendanceTracker` in `Main.java` sharing one instance, printing identity hash codes, running sample queries, and proving single-instance creation via `==`.
 
 ### Task 2: Campus Print Spooler Queue (Shared State Consistency)
 **Objective:** Maintain a single synchronized job queue across multiple computer laboratories.
